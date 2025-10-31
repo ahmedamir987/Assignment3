@@ -1,0 +1,7 @@
+version: 2
+
+models:
+  - name: churn_analysis
+    tests:
+      - dbt_utils.expression_is_true:
+          expression: "is_churned = CASE WHEN customer_status = 'Churned' THEN 1 ELSE 0 END"
